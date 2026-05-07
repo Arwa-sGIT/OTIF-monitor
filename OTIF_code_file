@@ -1,0 +1,225 @@
+import React, { useState } from 'react';
+import { ArrowRight, BarChart3, Database, Globe, Layers, ArrowUpRight, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('overview');
+
+  // Theme Constants
+  const colors = {
+    nude: '#F5F2ED',
+    black: '#1A1A1A',
+    sage: '#4A6741',
+    accent: '#D4AF37', // Muted Gold
+    textSecondary: '#4A4A4A'
+  };
+
+  return (
+    <div className="min-h-screen font-sans selection:bg-black selection:text-white" style={{ backgroundColor: colors.nude, color: colors.black }}>
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-multiply border-b border-black/5 backdrop-blur-sm">
+        <span className="font-bold tracking-tighter text-xl italic underline decoration-1 underline-offset-4">PORTFOLIO</span>
+        <div className="flex gap-8 text-sm font-medium uppercase tracking-widest">
+          <a href="#" className="hover:opacity-50 transition-opacity">Work</a>
+          <a href="#" className="hover:opacity-50 transition-opacity">About</a>
+          <a href="#" className="hover:opacity-50 transition-opacity">Contact</a>
+        </div>
+      </nav>
+
+      <main className="pt-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+        {/* Project Header */}
+        <header className="mb-24">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="px-3 py-1 text-[10px] uppercase tracking-widest border border-black font-semibold">Case Study 01</span>
+            <span className="h-[1px] w-12 bg-black"></span>
+            <span className="text-[10px] uppercase tracking-widest font-semibold" style={{ color: colors.sage }}>Aerospace & Defense</span>
+          </div>
+          <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-none mb-8">
+            Supply Chain <br />
+            <span className="italic font-serif font-light">OTIF Performance</span>
+          </h1>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16 border-t border-black/10 pt-8">
+            <div>
+              <p className="text-[10px] uppercase tracking-widest mb-2 opacity-50">Role</p>
+              <p className="font-medium text-lg">Lead Data Analyst & Supply Strategist</p>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest mb-2 opacity-50">Stack</p>
+              <p className="font-medium text-lg italic">Python, SQL, Tableau, Power BI</p>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest mb-2 opacity-50">Timeline</p>
+              <p className="font-medium text-lg">8 Weeks • Prototype to Deployment</p>
+            </div>
+          </div>
+        </header>
+
+        {/* The Narrative Section */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-32">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
+              The Objective
+            </h2>
+            <p className="text-xl leading-relaxed text-neutral-700 mb-8">
+              In the aerospace sector, precision isn't just a metric—it's safety. This project addressed a critical bottleneck in "On-Time, In-Full" (OTIF) deliveries across a complex global supply chain, where legacy systems failed to pinpoint which product categories were stalling production.
+            </p>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-start gap-4 p-4 border border-black/5 bg-white/50 rounded-lg">
+                <AlertCircle className="w-6 h-6 mt-1" style={{ color: colors.accent }} />
+                <div>
+                  <h4 className="font-bold uppercase text-xs tracking-wider">The Problem</h4>
+                  <p className="text-sm opacity-70">Fragmented data led to a suboptimal 42.7% OTIF rate, causing cascading delays in assembly lines.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Data Visual Representation */}
+          <div className="lg:col-span-7">
+            <div className="relative p-8 border border-black bg-white shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+              <div className="flex justify-between items-end mb-8">
+                <div>
+                    <h3 className="text-xs uppercase tracking-tighter font-bold opacity-40 mb-1">Visual Diagnostic</h3>
+                    <h2 className="text-xl font-bold">Performance Monitor — Global View</h2>
+                </div>
+                <div className="text-right">
+                    <span className="text-4xl font-bold font-mono tracking-tighter" style={{ color: colors.sage }}>42.7%</span>
+                    <p className="text-[10px] uppercase tracking-widest opacity-40">Current KPI</p>
+                </div>
+              </div>
+
+              {/* Mocking the charts from the screenshot */}
+              <div className="space-y-6">
+                {/* Horizontal Bar Chart (Category) */}
+                <div className="space-y-3">
+                  <p className="text-[10px] uppercase font-bold">OTIF Rate by Product Category</p>
+                  {[
+                    { label: 'Engine Components', val: '88%' },
+                    { label: 'Avionics & Electronics', val: '72%' },
+                    { label: 'Hydraulic Systems', val: '64%' },
+                    { label: 'Fuel Systems', val: '42%' }
+                  ].map((item, idx) => (
+                    <div key={idx} className="group cursor-default">
+                      <div className="flex justify-between text-[10px] mb-1 opacity-60">
+                        <span>{item.label}</span>
+                        <span>{item.val}</span>
+                      </div>
+                      <div className="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden">
+                        <div 
+                          className="h-full bg-black transition-all duration-1000" 
+                          style={{ width: item.val }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Vertical Distribution Visualization (Placeholder) */}
+                <div className="pt-4 border-t border-black/5">
+                  <p className="text-[10px] uppercase font-bold mb-4">Delivery Status Distribution (2014-2017)</p>
+                  <div className="h-32 flex items-end gap-1">
+                    {[40, 55, 45, 60, 30, 45, 50, 70, 65, 80, 55, 40, 35, 20].map((h, i) => (
+                      <div key={i} className="flex-1 flex flex-col gap-0.5">
+                        <div className="bg-neutral-200" style={{ height: `${h * 0.3}%` }}></div>
+                        <div className="bg-red-400" style={{ height: `${h * 0.4}%` }}></div>
+                        <div style={{ backgroundColor: colors.sage, height: `${h * 0.3}%` }}></div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-between mt-2 text-[8px] opacity-40 font-mono">
+                    <span>DEC 2014</span>
+                    <span>DEC 2017</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Deep Dive Section */}
+        <section className="mb-32">
+          <div className="bg-black text-[#F5F2ED] p-12 md:p-24 rounded-3xl">
+            <h2 className="text-4xl font-serif italic mb-12">The Strategy</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+              <div>
+                <h4 className="text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
+                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.accent }}></div>
+                   Data Cleansing & Extraction
+                </h4>
+                <p className="opacity-70 leading-relaxed">
+                  Utilized Python's <code className="bg-white/10 px-1 rounded">pandas</code> library to unify disjointed shipping records from three different ERP systems. Handled null entries in the "DateOrders" field and normalized product categories to ensure aerospace-grade accuracy.
+                </p>
+              </div>
+              <div>
+                <h4 className="text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
+                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.accent }}></div>
+                   Visual Hierarchy Design
+                </h4>
+                <p className="opacity-70 leading-relaxed">
+                  Implemented a three-tier dashboard: High-level KPI for executives, Categorical breakdown for supply managers, and a temporal trend map to identify seasonal disruptions during the Q4 period.
+                </p>
+              </div>
+            </div>
+            
+            <div className="mt-16 flex flex-wrap gap-4">
+              <button className="px-8 py-3 border border-white/20 hover:border-white transition-colors flex items-center gap-2 group">
+                <Database className="w-4 h-4" />
+                <span>View Python Script</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </button>
+              <button className="px-8 py-3 bg-white text-black font-bold hover:bg-neutral-200 transition-colors flex items-center gap-2">
+                <Globe className="w-4 h-4" />
+                <span>Interactive Dashboard</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Results/Outcome */}
+        <section className="mb-32">
+          <div className="flex flex-col md:flex-row gap-12 items-center">
+            <div className="md:w-1/2">
+                <h2 className="text-5xl font-bold tracking-tighter mb-8">Measureable Outcomes.</h2>
+                <div className="space-y-6">
+                    <div className="flex gap-4">
+                        <CheckCircle2 className="w-6 h-6 shrink-0" style={{ color: colors.sage }} />
+                        <p className="text-lg">Identified that <strong>Fuel Systems</strong> were 24% more likely to be delayed due to specific vendor lead-time miscalculations.</p>
+                    </div>
+                    <div className="flex gap-4">
+                        <CheckCircle2 className="w-6 h-6 shrink-0" style={{ color: colors.sage }} />
+                        <p className="text-lg">Redesigned the reporting workflow, reducing time-to-insight for regional managers by <strong>12 hours per week</strong>.</p>
+                    </div>
+                </div>
+            </div>
+            <div className="md:w-1/2 grid grid-cols-2 gap-4">
+                <div className="p-8 border border-black text-center">
+                    <h3 className="text-4xl font-bold mb-1">14%</h3>
+                    <p className="text-[10px] uppercase opacity-50">Projected OTIF Increase</p>
+                </div>
+                <div className="p-8 border border-black text-center bg-black text-white">
+                    <h3 className="text-4xl font-bold mb-1">Zero</h3>
+                    <p className="text-[10px] uppercase opacity-50">Data Latency</p>
+                </div>
+                <div className="p-8 border border-black text-center col-span-2">
+                    <p className="italic text-lg">"The clarity of this dashboard transformed how we approach our quarterly vendor audits."</p>
+                    <p className="text-xs uppercase mt-4 font-bold">— Operations Director</p>
+                </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer Navigation */}
+        <footer className="py-24 border-t border-black flex justify-between items-center">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] font-bold mb-2">Next Project</p>
+            <h3 className="text-3xl font-serif italic hover:underline cursor-pointer">Medusea Research Platform</h3>
+          </div>
+          <button className="p-4 border border-black rounded-full hover:bg-black hover:text-white transition-all">
+            <ArrowRight className="w-8 h-8" />
+          </button>
+        </footer>
+      </main>
+    </div>
+  );
+};
+
+export default App;
