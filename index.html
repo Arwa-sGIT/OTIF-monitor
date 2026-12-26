@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aerospace OTIF Monitor</title>
+<style>body{background:#0b1220;color:#e2e8f0;font-family:system-ui,sans-serif;margin:0;padding:2rem}
+h1{color:#38bdf8;letter-spacing:.05em} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.card{background:#111c30;border:1px solid #1e3a5f;border-radius:12px;padding:1.2rem}
+.big{font-size:2.2rem;font-weight:700;color:#38bdf8} table{border-collapse:collapse;width:100%}
+td,th{padding:.5rem;border-bottom:1px solid #1e3a5f;text-align:left} img{max-width:100%;border-radius:12px}
+.note{color:#94a3b8}</style></head><body>
+<h1>AEROSPACE OTIF INTELLIGENCE</h1>
+<p class="note">On-Time In-Full performance monitor &middot; synthetic dataset, seeded &amp; reproducible &middot; 2,847 orders</p>
+<div class="grid">
+<div class="card"><div class="big">63.0%</div>OTIF</div>
+<div class="card"><div class="big">70.6%</div>On time</div>
+<div class="card"><div class="big">88.4%</div>In full</div>
+<div class="card"><div class="big">1,054</div>Failed orders</div>
+<div class="card"><div class="big">15d</div>Median delay (late orders)</div>
+<div class="card"><div class="big">&euro;38.5M</div>Order value in failed orders</div>
+</div>
+<h2>By category</h2><table><tr><th>Category</th><th>Orders</th><th>OTIF</th><th>On time</th><th>In full</th></tr><tr><td>Avionics</td><td>637</td><td>77.2%</td><td>82.0%</td><td>93.7%</td></tr><tr><td>Airframe</td><td>886</td><td>67.6%</td><td>74.0%</td><td>91.3%</td></tr><tr><td>Propulsion</td><td>741</td><td>57.4%</td><td>65.7%</td><td>86.4%</td></tr><tr><td>Fasteners</td><td>583</td><td>47.5%</td><td>59.2%</td><td>80.8%</td></tr></table>
+<h2>Failure causes</h2><ul><li>Supplier production: 29.5%</li><li>Weather: 25.9%</li><li>Carrier capacity: 22.4%</li><li>Customs: 11.3%</li><li>Quality rejection: 10.9%</li></ul>
+<h2>Charts</h2>
+<img src="reports/figures/otif_by_category.png" alt="OTIF by category">
+<img src="reports/figures/otif_monthly_trend.png" alt="Monthly OTIF trend">
+<img src="reports/figures/delay_causes.png" alt="Delay causes">
+<p class="note">Method: on-time = delivered &le; promised; in-full = qty delivered &ge; qty ordered; OTIF = both.
+Data is synthetic (see README) — figures demonstrate the monitoring method, not a real company.</p>
+</body></html>
