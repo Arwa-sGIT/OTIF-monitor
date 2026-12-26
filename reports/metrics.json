@@ -1,0 +1,203 @@
+{
+  "orders": 2847,
+  "otif_pct": 62.98,
+  "on_time_pct": 70.6,
+  "in_full_pct": 88.41,
+  "late_orders": 837,
+  "partial_orders": 330,
+  "failed_orders": 1054,
+  "median_delay_days_late": 15.0,
+  "value_weighted_otif_pct": 66.39,
+  "value_at_risk_eur": 38537884.58,
+  "by_category": [
+    {
+      "category": "Airframe",
+      "orders": 886,
+      "otif_pct": 67.61,
+      "on_time_pct": 74.04,
+      "in_full_pct": 91.31
+    },
+    {
+      "category": "Avionics",
+      "orders": 637,
+      "otif_pct": 77.24,
+      "on_time_pct": 81.95,
+      "in_full_pct": 93.72
+    },
+    {
+      "category": "Fasteners",
+      "orders": 583,
+      "otif_pct": 47.51,
+      "on_time_pct": 59.18,
+      "in_full_pct": 80.79
+    },
+    {
+      "category": "Propulsion",
+      "orders": 741,
+      "otif_pct": 57.35,
+      "on_time_pct": 65.72,
+      "in_full_pct": 86.37
+    }
+  ],
+  "by_supplier": [
+    {
+      "supplier": "Supplier F",
+      "orders": 281,
+      "otif_pct": 52.67
+    },
+    {
+      "supplier": "Supplier E",
+      "orders": 345,
+      "otif_pct": 54.2
+    },
+    {
+      "supplier": "Supplier D",
+      "orders": 455,
+      "otif_pct": 60.66
+    },
+    {
+      "supplier": "Supplier C",
+      "orders": 523,
+      "otif_pct": 63.86
+    },
+    {
+      "supplier": "Supplier B",
+      "orders": 585,
+      "otif_pct": 67.69
+    },
+    {
+      "supplier": "Supplier A",
+      "orders": 658,
+      "otif_pct": 68.69
+    }
+  ],
+  "delay_causes_pct_of_failures": {
+    "Supplier production": 29.51,
+    "Weather": 25.9,
+    "Carrier capacity": 22.39,
+    "Customs": 11.29,
+    "Quality rejection": 10.91
+  },
+  "monthly": [
+    {
+      "month": "2024-01",
+      "orders": 121,
+      "otif_pct": 50.41
+    },
+    {
+      "month": "2024-02",
+      "orders": 124,
+      "otif_pct": 58.87
+    },
+    {
+      "month": "2024-03",
+      "orders": 140,
+      "otif_pct": 60.71
+    },
+    {
+      "month": "2024-04",
+      "orders": 118,
+      "otif_pct": 61.02
+    },
+    {
+      "month": "2024-05",
+      "orders": 99,
+      "otif_pct": 62.63
+    },
+    {
+      "month": "2024-06",
+      "orders": 106,
+      "otif_pct": 62.26
+    },
+    {
+      "month": "2024-07",
+      "orders": 137,
+      "otif_pct": 68.61
+    },
+    {
+      "month": "2024-08",
+      "orders": 113,
+      "otif_pct": 63.72
+    },
+    {
+      "month": "2024-09",
+      "orders": 119,
+      "otif_pct": 64.71
+    },
+    {
+      "month": "2024-10",
+      "orders": 117,
+      "otif_pct": 63.25
+    },
+    {
+      "month": "2024-11",
+      "orders": 116,
+      "otif_pct": 70.69
+    },
+    {
+      "month": "2024-12",
+      "orders": 121,
+      "otif_pct": 52.07
+    },
+    {
+      "month": "2025-01",
+      "orders": 136,
+      "otif_pct": 60.29
+    },
+    {
+      "month": "2025-02",
+      "orders": 101,
+      "otif_pct": 62.38
+    },
+    {
+      "month": "2025-03",
+      "orders": 125,
+      "otif_pct": 62.4
+    },
+    {
+      "month": "2025-04",
+      "orders": 120,
+      "otif_pct": 66.67
+    },
+    {
+      "month": "2025-05",
+      "orders": 113,
+      "otif_pct": 61.06
+    },
+    {
+      "month": "2025-06",
+      "orders": 119,
+      "otif_pct": 69.75
+    },
+    {
+      "month": "2025-07",
+      "orders": 119,
+      "otif_pct": 66.39
+    },
+    {
+      "month": "2025-08",
+      "orders": 121,
+      "otif_pct": 72.73
+    },
+    {
+      "month": "2025-09",
+      "orders": 111,
+      "otif_pct": 63.96
+    },
+    {
+      "month": "2025-10",
+      "orders": 127,
+      "otif_pct": 67.72
+    },
+    {
+      "month": "2025-11",
+      "orders": 95,
+      "otif_pct": 61.05
+    },
+    {
+      "month": "2025-12",
+      "orders": 129,
+      "otif_pct": 58.14
+    }
+  ]
+}
