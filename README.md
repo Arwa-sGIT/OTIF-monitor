@@ -1,90 +1,117 @@
-# Aerospace OTIF Monitor
+# Supply Chain Delivery Reliability Monitor
 
-On-Time In-Full (OTIF) delivery-reliability monitoring for an aerospace supply
-chain: which orders arrive late, which arrive short, where the failures
-concentrate, and what they cost in tied-up order value.
+**Question:** How reliable are deliveries, what drives lateness, and is it a
+logistics problem or a promise problem?
 
-![OTIF by category](reports/figures/otif_by_category.png)
+**Short answer:** 57.3% of active order lines are late — but the driver is the
+promise, not the region or product. First Class promises 1 day and always
+takes 2 (100% late). Second Class promises 2 days and takes ~4, the same as
+Standard Class (79.8% vs 39.8% late). Realigning promises to median actual
+performance would cut the measured late rate from 57.3% to 34.1% in simulation.
 
-## Headline results (synthetic data)
+> **Honest scope:** this is *on-time* reliability, not true OTIF. OTIF means
+> on-time **and** in-full; DataCo has no quantity-delivered field, so the
+> in-full half cannot be computed from this dataset.
+
+![Late rate by shipping mode](reports/figures/late_by_mode.png)
+
+## Data
+
+- **Source:** DataCo Smart Supply Chain for Big Data Analysis (Kaggle);
+  original dataset by Fabian Constante, Fernando Silva & António Pereira on
+  Mendeley Data, DOI 10.17632/8gx2fvg2k6.5 (CC BY 4.0 there; the Kaggle
+  listing shows CC0 1.0 — original authors credited either way).
+- **Size:** 180,519 order lines, 53 columns, 65,752 orders,
+  2015-01-01 to 2018-01-31. One row = one order *item*, not one order.
+- **Raw file not committed** (92 MB, contains masked customer fields):
+  download `DataCoSupplyChainDataset.csv` from Kaggle into `data/`.
+  See [data/README.md](data/README.md).
+- **Denominator:** 7,754 canceled lines excluded from reliability rates
+  (172,765 active lines). Late rate including canceled: 54.8%.
+- **Data-quality check:** the `Delivery Status` late flag agrees exactly
+  with `actual_days > scheduled_days` on all active lines (0 mismatches).
+
+## Findings
 
 | Metric | Value |
 |---|---|
-| Orders | 2,847 |
-| **OTIF** | **63.0%** |
-| On time | 70.6% |
-| In full | 88.4% |
-| Failed orders | 1,054 |
-| Median delay, late orders | 15 days |
-| Value-weighted OTIF | 66.4% |
-| Order value in failed orders | €38.5M |
+| Late lines (active) | 98,977 / 172,765 = **57.29%** |
+| On time or early | 42.71% |
+| Avg actual vs scheduled | 3.50 vs 2.93 days |
+| Median / p90 delay (late lines) | 1 / 3 days |
+| Sales in late lines | $20.1M of $35.2M active sales (57.2%) |
 
-- **Fasteners are the reliability problem** (47.5% OTIF) despite being the
-  cheapest category — small parts, big line-stop risk. Avionics leads at 77.2%.
-- Lateness hurts more than shortfalls: 837 late vs 330 partial orders.
-- Top failure causes: supplier production (29.5% of failures), weather
-  (25.9%), carrier capacity (22.4%) — a classic Pareto input for supplier
-  reviews and buffer-stock decisions.
-- Supplier spread is wide: best supplier 68.7% OTIF, worst 52.7%.
+**By shipping mode** (the story):
 
-![Monthly OTIF trend](reports/figures/otif_monthly_trend.png)
-![Delay causes](reports/figures/delay_causes.png)
+| Mode | Lines | Late | Promised | Actual |
+|---|---|---|---|---|
+| First Class | 26,513 | **100.0%** | 1 day | always 2 |
+| Second Class | 33,806 | 79.8% | 2 days | ~4.0 |
+| Same Day | 9,293 | 47.9% | 0 days | ~0.5 |
+| Standard Class | 103,153 | 39.8% | 4 days | ~4.0 |
 
-## Definitions
+**By market:** late rates are nearly identical (Africa 56.8% to Europe
+57.7%) — geography explains almost nothing. Category differences are also
+small for high-volume categories; the highest rates are tiny categories
+(e.g. Golf Bags & Carts, 61 lines), so they should not drive decisions.
 
-Order-level, no grace window:
+![Monthly late rate](reports/figures/monthly_late_rate.png)
+![Delay distribution](reports/figures/delay_distribution.png)
 
-- **On time** = `delivered_date <= promised_date`
-- **In full** = `qty_delivered >= qty_ordered`
-- **OTIF** = on time **and** in full
+Most late lines are only slightly late: 58.6% by 1 day, 90% within 3 days.
 
-Rates are order-count shares; value-weighted OTIF is reported separately so
-cheap high-volume categories don't hide expensive failures (or vice versa).
+## Recommendation
 
-## Data — synthetic, on purpose
+1. **Fix the promise before the trucks.** Set First Class to 2 days and
+   Second Class to 4 days (median actuals). Simulated late rate:
+   57.3% → **34.1%**, with zero operational change. Trade-off: longer quoted
+   lead times may affect conversion — untestable in this dataset.
+2. **Or make premium modes actually faster.** Second Class currently takes
+   as long as Standard Class; customers paying for speed get none.
+3. **Monitor by mode, not market.** Market dashboards will show noise;
+   shipping-mode promise gaps are where reliability is won or lost.
 
-`data/orders.csv` is **generated, not collected**: 2,847 orders across
-Avionics / Airframe / Propulsion / Fasteners, six anonymised suppliers,
-2024–2025 promised dates, quantities, delay causes and order values.
-`src/generate_data.py` is seeded (`seed=42`) and documents every parameter —
-category/supplier late and partial probabilities, a winter weather bump,
-shortfall sizes. No real company, supplier or ERP data is used, and the
-findings demonstrate the monitoring method rather than describing a real
-supply chain. Swapping in a real extract only requires the same columns.
+## Method
 
-## Methodology
-
-1. `src/generate_data.py` — seeded synthetic orders.
-2. `src/otif.py` — flags, KPI summary, category/supplier/monthly breakdowns,
-   failure-cause shares → `reports/metrics.json`.
-3. `src/charts.py` — matplotlib figures in `reports/figures/`.
-4. `src/build_dashboard.py` — static `index.html` dashboard generated from
-   `metrics.json` (GitHub Pages-ready, no server needed).
-5. `tests/test_otif.py` — pytest: flag logic (same-day = on time, both
-   conditions required), rate reconciliation, generator determinism.
+- Python/pandas pipeline: [`src/analysis.py`](src/analysis.py) — cleaning,
+  KPI computation, charts, metrics export to
+  [`reports/metrics.json`](reports/metrics.json).
+- **SQL layer:** [`sql/queries.sql`](sql/queries.sql) — 6 queries with CTEs
+  and window functions (`RANK`, `DENSE_RANK`, rolling 3-month average,
+  `LAG`, cumulative share), executed against SQLite in the pipeline;
+  results exported to `reports/sql_*.csv`.
+- Static dashboard: [`index.html`](index.html) (GitHub Pages-ready),
+  generated by [`src/build_dashboard.py`](src/build_dashboard.py).
+- Tests: [`tests/test_analysis.py`](tests/test_analysis.py) — 6 tests
+  (shape, rate reconciliation, status-vs-arithmetic check, First Class
+  invariant, table sums, realignment improvement).
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
-python src/generate_data.py
-PYTHONPATH=src python src/otif.py
-PYTHONPATH=src python src/charts.py
-python src/build_dashboard.py   # writes index.html
-pytest -q
+# place DataCoSupplyChainDataset.csv in data/ (see data/README.md)
+python src/analysis.py
+python src/build_dashboard.py
+python -m unittest discover -s tests -v
 ```
 
 ## Limitations
 
-- Synthetic data with assumed probabilities; real OTIF programmes need
-  promised-date governance (re-promising hides lateness) and goods-receipt
-  timestamps, not just delivery dates.
-- One delay cause per failed order; real failures are multi-causal.
-- No line-stop cost model — "value in failed orders" is order value, not
-  downstream production impact.
+- **No in-full data** → on-time reliability only, not OTIF.
+- **Simulated-pattern caveat:** First Class always takes exactly 2 days,
+  scheduled days are constant per mode, and market late rates are almost
+  identical. This strongly suggests a simulated dataset. Findings
+  demonstrate analytical method; do not read them as a real company's
+  performance.
+- **No cause data:** no carrier, warehouse or weather fields, so *why*
+  lines are late cannot be answered — only *where* lateness concentrates.
+- **Observational history:** the promise-realignment figure is a
+  simulation on past data, not an experiment; customer reaction to longer
+  promises is unknown.
+- Order-line grain: sales/profit repeat per line; order-level totals need
+  deduplication by `Order Id` (handled by reporting line-level sales).
 
-## Roadmap
+## Licence
 
-- SQL version of the KPI queries (DuckDB) alongside the pandas logic
-- Supplier scorecard with rolling 90-day OTIF and alert thresholds
-- What-if buffer simulation for Fasteners
+Code: MIT, Copyright (c) 2026 Arwa. Dataset: see Data section above.

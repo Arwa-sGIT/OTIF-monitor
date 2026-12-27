@@ -1,28 +1,33 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aerospace OTIF Monitor</title>
-<style>body{background:#0b1220;color:#e2e8f0;font-family:system-ui,sans-serif;margin:0;padding:2rem}
-h1{color:#38bdf8;letter-spacing:.05em} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
-.card{background:#111c30;border:1px solid #1e3a5f;border-radius:12px;padding:1.2rem}
-.big{font-size:2.2rem;font-weight:700;color:#38bdf8} table{border-collapse:collapse;width:100%}
-td,th{padding:.5rem;border-bottom:1px solid #1e3a5f;text-align:left} img{max-width:100%;border-radius:12px}
-.note{color:#94a3b8}</style></head><body>
-<h1>AEROSPACE OTIF INTELLIGENCE</h1>
-<p class="note">On-Time In-Full performance monitor &middot; synthetic dataset, seeded &amp; reproducible &middot; 2,847 orders</p>
+<title>Supply Chain Delivery Reliability Monitor</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:2rem}
+h1{color:#38bdf8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.card{background:#1e293b;border-radius:12px;padding:1rem}.big{font-size:2rem;font-weight:700;color:#f59e0b}
+table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #334155;padding:.5rem .8rem;text-align:left}
+img{max-width:100%;border-radius:12px;margin:1rem 0}a{color:#38bdf8}.note{color:#94a3b8}</style></head><body>
+<h1>Supply Chain Delivery Reliability Monitor</h1>
+<p>On-time delivery reliability on the DataCo Smart Supply Chain dataset
+(180,519 order lines, 65,752 orders, 2015-01-01 to 2018-01-31).
+Canceled lines excluded from reliability rates. DataCo has no quantity-delivered
+field, so this is <strong>on-time reliability, not true OTIF</strong> (on-time AND in-full).</p>
 <div class="grid">
-<div class="card"><div class="big">63.0%</div>OTIF</div>
-<div class="card"><div class="big">70.6%</div>On time</div>
-<div class="card"><div class="big">88.4%</div>In full</div>
-<div class="card"><div class="big">1,054</div>Failed orders</div>
-<div class="card"><div class="big">15d</div>Median delay (late orders)</div>
-<div class="card"><div class="big">&euro;38.5M</div>Order value in failed orders</div>
+<div class="card"><div class="big">57.3%</div>Late lines (active)</div>
+<div class="card"><div class="big">42.7%</div>On time or early</div>
+<div class="card"><div class="big">$20.1M</div>Sales in late lines (57.1%)</div>
+<div class="card"><div class="big">34.1%</div>Late rate after median-promise realignment (simulated)</div>
 </div>
-<h2>By category</h2><table><tr><th>Category</th><th>Orders</th><th>OTIF</th><th>On time</th><th>In full</th></tr><tr><td>Avionics</td><td>637</td><td>77.2%</td><td>82.0%</td><td>93.7%</td></tr><tr><td>Airframe</td><td>886</td><td>67.6%</td><td>74.0%</td><td>91.3%</td></tr><tr><td>Propulsion</td><td>741</td><td>57.4%</td><td>65.7%</td><td>86.4%</td></tr><tr><td>Fasteners</td><td>583</td><td>47.5%</td><td>59.2%</td><td>80.8%</td></tr></table>
-<h2>Failure causes</h2><ul><li>Supplier production: 29.5%</li><li>Weather: 25.9%</li><li>Carrier capacity: 22.4%</li><li>Customs: 11.3%</li><li>Quality rejection: 10.9%</li></ul>
-<h2>Charts</h2>
-<img src="reports/figures/otif_by_category.png" alt="OTIF by category">
-<img src="reports/figures/otif_monthly_trend.png" alt="Monthly OTIF trend">
-<img src="reports/figures/delay_causes.png" alt="Delay causes">
-<p class="note">Method: on-time = delivered &le; promised; in-full = qty delivered &ge; qty ordered; OTIF = both.
-Data is synthetic (see README) — figures demonstrate the monitoring method, not a real company.</p>
+<h2>Late rate by shipping mode</h2>
+<table><tr><th>Mode</th><th>Lines</th><th>Late</th><th>Promised days</th><th>Actual days</th></tr><tr><td>First Class</td><td>26,513</td><td>100.0%</td><td>1.0</td><td>2.0</td></tr><tr><td>Second Class</td><td>33,806</td><td>79.8%</td><td>2.0</td><td>4.0</td></tr><tr><td>Same Day</td><td>9,293</td><td>47.9%</td><td>0.0</td><td>0.5</td></tr><tr><td>Standard Class</td><td>103,153</td><td>39.8%</td><td>4.0</td><td>4.0</td></tr></table>
+<p>The promise, not the region, is the problem: First Class promises 1 day and
+always takes 2; Second Class promises 2 and takes about 4 — the same as Standard Class.</p>
+<img src="reports/figures/late_by_mode.png" alt="Late rate by shipping mode">
+<h2>By market</h2><table><tr><th>Market</th><th>Lines</th><th>Late</th></tr><tr><td>Europe</td><td>48,090</td><td>57.7%</td></tr><tr><td>USCA</td><td>24,627</td><td>57.4%</td></tr><tr><td>Pacific Asia</td><td>39,585</td><td>57.4%</td></tr><tr><td>LATAM</td><td>49,309</td><td>56.9%</td></tr><tr><td>Africa</td><td>11,154</td><td>56.8%</td></tr></table>
+<img src="reports/figures/monthly_late_rate.png" alt="Monthly late rate">
+<img src="reports/figures/delay_distribution.png" alt="Delay distribution">
+<p class="note">Source: DataCo Smart Supply Chain (Kaggle / Mendeley Data, DOI 10.17632/8gx2fvg2k6.5).
+Patterns (e.g. First Class always exactly 2 days) suggest a simulated dataset;
+findings demonstrate analytical method, not a real company's performance.
+Code: <a href="src/analysis.py">src/analysis.py</a> · SQL: <a href="sql/queries.sql">sql/queries.sql</a> ·
+Metrics: <a href="reports/metrics.json">reports/metrics.json</a></p>
 </body></html>
